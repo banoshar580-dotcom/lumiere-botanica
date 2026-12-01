@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="QDuKfOdGvT9NFx3QeT1cjKTcU1Ix9l1CsDbArLWbBAo" />
+  <title>LUMIÈRE BOTANICA — Botanical Skincare Atelier</title>
+  <style>
+    :root {
+      --bg-cream: #f8f5ef;
+      --bg-card: #ffffff;
+      --bg-sage-dark: #1d2b22;
+      --bg-sage-soft: #eef2ec;
+      --text-ink: #1a201c;
+      --text-muted: #5b655e;
+      --accent-moss: #2f4838;
+      --accent-gold: #b8925a;
+      --border-soft: #e2ddd3;
+      --zoom-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--bg-cream);
+      color: var(--text-ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .zoom-shell {
+      zoom: var(--zoom-scale);
+      min-height: 100vh;
+    }
+
+    .top-utility-bar {
+      background: var(--bg-sage-dark);
+      color: #f4f1ea;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      padding: 0.45rem 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .zoom-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .zoom-btn:hover {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #141815;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 245, 239, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.9rem 5%;
+    }
+
+    .nav-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: var(--accent-moss);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      list-style: none;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-ink);
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: var(--accent-moss);
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .search-input {
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      width: 170px;
+    }
+
+    .bag-btn {
+      background: var(--accent-gold);
+      color: #171a17;
+      border: none;
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 5% 4rem;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.4; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-block {
+      margin-top: 3rem;
+    }
+
+    .eyebrow {
+      font-family: system-ui, -apple-system, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); }
+    h2 { font-size: clamp(1.5rem, 2.8vw, 2.15rem); margin-bottom: 0.75rem; }
+    h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+
+    .btn-primary {
+      background: var(--accent-moss);
+      color: #ffffff;
+      border: none;
+      padding: 0.72rem 1.4rem;
+      border-radius: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #213428;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-moss);
+      border: 1px solid var(--accent-moss);
+      padding: 0.65rem 1.2rem;
+      border-radius: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.35rem;
+      overflow: hidden;
+    }
+
+    .visual-frame {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-sage-soft);
+      margin-bottom: 0.9rem;
+    }
+
+    .visual-frame svg {
+      width: 100%;
+      height: 185px;
+      display: block;
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 2.2rem;
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, #24382b, #3c5945);
+      color: #f8f5ef;
+      border-radius: 12px;
+      padding: 1.6rem;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-art-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 0.6rem;
+      margin: 0.8rem 0;
+    }
+
+    .hero-art-box svg {
+      width: 100%;
+      height: 150px;
+      display: block;
+    }
+
+    .press-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 1rem;
+      background: var(--bg-sage-soft);
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      margin-top: 1.5rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-moss);
+      font-weight: 600;
+    }
+
+    .stats-banner {
+      background: var(--bg-sage-dark);
+      color: #f8f5ef;
+      border-radius: 14px;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      color: #e6c896;
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .filter-bar select {
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+    }
+
+    .product-tag {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--bg-sage-soft);
+      color: var(--accent-moss);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .product-price {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0.6rem 0;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .lab-hero {
+      background: var(--bg-sage-dark);
+      color: #f8f5ef;
+      border-radius: 16px;
+      padding: 2.2rem;
+    }
+
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.2rem 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .pill-tab {
+      border: 1px solid var(--accent-moss);
+      background: #ffffff;
+      color: var(--accent-moss);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .pill-tab.active {
+      background: var(--accent-moss);
+      color: #ffffff;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.5rem;
+      cursor: pointer;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .quiz-option.selected {
+      background: var(--accent-moss);
+      color: #ffffff;
+      border-color: var(--accent-moss);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0.9rem 0;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-ink);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .faq-a {
+      display: none;
+      margin-top: 0.5rem;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .spa-banner {
+      background: linear-gradient(120deg, #e7dfd1, #f6f2ea);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 2.2rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 17, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      color: var(--text-ink);
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.6rem;
+      position: relative;
+    }
+
+    .loupe-box {
+      background: var(--bg-sage-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .loupe-sample {
+      display: inline-block;
+      transition: transform 0.25s ease;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 100%;
+      max-width: 390px;
+      height: 100vh;
+      background: #ffffff;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.14);
+      z-index: 90;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.28s ease;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .bag-drawer.open {
+      right: 0;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-moss);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    footer {
+      background: var(--bg-sage-dark);
+      color: #e6e2d8;
+      padding: 3rem 5% 1.8rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 2rem;
+    }
+
+    footer a,
+    footer button.link-btn {
+      color: #d6d0c4;
+      background: none;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      display: block;
+      margin-bottom: 0.4rem;
+      text-align: left;
+      font-size: 0.86rem;
+    }
+
+    footer a:hover,
+    footer button.link-btn:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 2rem auto 0;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: #b4aea2;
+    }
+  </style>
+</head>
+<body>
+  <div class="zoom-shell" id="zoomShell">
+    <div class="top-utility-bar">
+      <div>Complimentary botanical sample vial with every order • Cold-pressed in small batches</div>
+      <div class="zoom-controls" aria-label="Page Zoom Controls">
+        <span>Page Zoom: <strong id="zoomLabel">100%</strong></span>
+        <button class="zoom-btn" type="button" onclick="adjustGlobalZoom(-10)" title="Zoom Out">-</button>
+        <button class="zoom-btn" type="button" onclick="adjustGlobalZoom(10)" title="Zoom In">+</button>
+        <button class="zoom-btn" type="button" onclick="resetGlobalZoom()" title="Reset Zoom">Reset</button>
+      </div>
+    </div>
+
+    <header>
+      <div class="nav-wrap">
+        <a class="brand-logo" onclick="navigateTo('home')">LUMIÈRE BOTANICA</a>
+        <nav aria-label="Primary Pages">
+          <ul class="nav-links">
+            <li><button class="nav-btn active" data-page="home" onclick="navigateTo('home')">Atelier Home</button></li>
+            <li><button class="nav-btn" data-page="shop" onclick="navigateTo('shop')">Apothecary Shop</button></li>
+            <li><button class="nav-btn" data-page="lab" onclick="navigateTo('lab')">Science Lab</button></li>
+            <li><button class="nav-btn" data-page="quiz" onclick="navigateTo('quiz')">Skin Quiz</button></li>
+            <li><button class="nav-btn" data-page="spa" onclick="navigateTo('spa')">Heritage &amp; Spa</button></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <input
+            type="search"
+            id="quickSearch"
+            class="search-input"
+            placeholder="Search formulas..."
+            oninput="handleQuickSearch(this.value)"
+          />
+          <button class="bag-btn" type="button" onclick="toggleBag(true)">
+            Bag (<span id="bagCount">0</span>)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- PAGE 1: ATELIER HOME -->
+      <section id="page-home" class="page-view active">
+        <div class="hero-split">
+          <div>
+            <div class="eyebrow">Cold-Pressed Botanical Formulations</div>
+            <h1>Quiet radiance, rooted in living plant actives.</h1>
+            <p style="margin: 1rem 0 1.4rem; color: var(--text-muted);">
+              Crafted to calm reactive skin, replenish moisture barriers, and restore luminous clarity without synthetic fragrance or heavy silicones.
+            </p>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <button class="btn-primary" onclick="navigateTo('shop')">Explore Apothecary</button>
+              <button class="btn-outline" onclick="navigateTo('quiz')">Take Skin Diagnostic</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div>
+              <span class="product-tag" style="background: rgba(255,255,255,0.16); color: #fff;">Signature Elixir</span>
+              <h3 style="color: #fff; font-size: 1.45rem; margin-top: 0.4rem;">Dew &amp; Bakuchiol Nectar</h3>
+              <div class="hero-art-box" aria-hidden="true">
+                <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="360" height="150" rx="8" fill="#18261d" />
+                  <circle cx="265" cy="75" r="46" fill="#b8925a" opacity="0.22" />
+                  <path d="M90 112 C90 68, 128 38, 168 38 C154 78, 130 102, 90 112 Z" fill="#8fb399" />
+                  <path d="M108 104 L148 56" stroke="#dcebe0" stroke-width="2" stroke-linecap="round" />
+                  <rect x="236" y="42" width="58" height="72" rx="10" fill="#e6c896" />
+                  <rect x="252" y="26" width="26" height="18" rx="4" fill="#b8925a" />
+                  <rect x="243" y="66" width="44" height="28" rx="4" fill="#1d2b22" />
+                </svg>
+              </div>
+              <p style="color: #dce5de; font-size: 0.88rem;">
+                1.5% plant-derived bakuchiol paired with sea buckthorn and squalane for smooth overnight renewal.
+              </p>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+              <strong style="font-size: 1.25rem;">$68.00</strong>
+              <button class="btn-primary" style="background: var(--accent-gold); color: #161916;" onclick="addToBag('bakuchiol-nectar')">
+                Add to Bag
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="press-strip">
+          <span>VOGUE BEAUTY</span>
+          <span>ALLURE EDITORS</span>
+          <span>HARPER'S BAZAAR</span>
+          <span>BYRDIE CLEAN</span>
+        </div>
+
+        <div class="section-block">
+          <div class="eyebrow">Curated Favorites</div>
+          <h2>Apothecary Bestsellers</h2>
+          <div class="grid-3" id="homeBestsellers"></div>
+        </div>
+
+        <div class="stats-banner">
+          <div class="eyebrow" style="color: #e6c896;">28-Day Clinical &amp; Consumer Panel</div>
+          <h2 style="color: #ffffff;">Measured Barrier Resilience</h2>
+          <div class="grid-3" style="margin-top: 1.2rem;">
+            <div>
+              <div class="stat-num">94%</div>
+              <p style="color: #dce3de; font-size: 0.9rem;">Reported calmer, less tight skin after cleansing.</p>
+            </div>
+            <div>
+              <div class="stat-num">+41%</div>
+              <p style="color: #dce3de; font-size: 0.9rem;">Average hydration boost at 12 hours post-application.</p>
+            </div>
+            <div>
+              <div class="stat-num">0%</div>
+              <p style="color: #dce3de; font-size: 0.9rem;">Added essential oils known to trigger sensitive skin.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="eyebrow">Daily Cadence</div>
+          <h2>The Three-Step Ritual</h2>
+          <div class="grid-3">
+            <div class="card">
+              <div class="visual-frame" aria-hidden="true">
+                <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="185" fill="#eef2ec" />
+                  <circle cx="160" cy="92" r="54" fill="#d8e3d6" />
+                  <path d="M160 44 C132 78, 122 104, 122 122 A38 38 0 0 0 198 122 C198 104, 188 78, 160 44 Z" fill="#2f4838" />
+                  <circle cx="148" cy="116" r="10" fill="#ffffff" opacity="0.75" />
+                </svg>
+              </div>
+              <div class="eyebrow">01 • Cleanse</div>
+              <h3>Dissolve &amp; Soothe</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Melt away sunscreen and city residue while keeping essential lipids intact.
+              </p>
+            </div>
+            <div class="card">
+              <div class="visual-frame" aria-hidden="true">
+                <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="185" fill="#f3ede2" />
+                  <circle cx="160" cy="92" r="54" fill="#e5d7be" />
+                  <path d="M160 48 L174 86 L212 100 L174 114 L160 152 L146 114 L108 100 L146 86 Z" fill="#b8925a" />
+                </svg>
+              </div>
+              <div class="eyebrow">02 • Treat</div>
+              <h3>Targeted Bio-Actives</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Deliver stabilized vitamin C, niacinamide, or bakuchiol directly where skin needs support.
+              </p>
+            </div>
+            <div class="card">
+              <div class="visual-frame" aria-hidden="true">
+                <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="185" fill="#e8efe9" />
+                  <circle cx="160" cy="92" r="54" fill="#cfddd1" />
+                  <ellipse cx="160" cy="108" rx="44" ry="22" fill="#2f4838" />
+                  <ellipse cx="160" cy="98" rx="38" ry="14" fill="#f8f5ef" />
+                </svg>
+              </div>
+              <div class="eyebrow">03 • Seal</div>
+              <h3>Lock In Dew</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Wrap the complexion in ceramides and botanical oils for lasting comfort.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: APOTHECARY SHOP -->
+      <section id="page-shop" class="page-view">
+        <div class="eyebrow">Complete Collection</div>
+        <h1>The Botanical Apothecary</h1>
+        <p style="color: var(--text-muted); margin-bottom: 1.4rem;">
+          Filter by formula category or skin type, and use Texture Zoom inside any formula card to inspect ingredient highlights closely.
+        </p>
+
+        <div class="filter-bar">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+            <label>
+              Category:
+              <select id="categoryFilter" onchange="renderProducts()">
+                <option value="all">All Formulas</option>
+                <option value="Cleansers">Cleansers</option>
+                <option value="Serums">Serums</option>
+                <option value="Moisturizers">Moisturizers</option>
+                <option value="Masks & SPF">Masks &amp; SPF</option>
+              </select>
+            </label>
+            <label>
+              Skin Type:
+              <select id="skinFilter" onchange="renderProducts()">
+                <option value="all">All Skin Types</option>
+                <option value="Sensitive">Sensitive</option>
+                <option value="Dry">Dry</option>
+                <option value="Combination">Combination</option>
+                <option value="Blemish-Prone">Blemish-Prone</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Sort By:
+            <select id="sortFilter" onchange="renderProducts()">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-4" id="shopProductGrid"></div>
+      </section>
+
+      <!-- PAGE 3: BOTANICAL SCIENCE LAB -->
+      <section id="page-lab" class="page-view">
+        <div class="lab-hero">
+          <div class="eyebrow" style="color: #e6c896;">Formulation Ledger</div>
+          <h1 style="color: #ffffff;">Botanical Science &amp; Ingredient Transparency</h1>
+          <p style="color: #d7e0da; margin-top: 0.6rem; max-width: 720px;">
+            Every ingredient earns its place through clinical plausibility, skin compatibility, and responsible sourcing.
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h2>Key Bio-Active Explorer</h2>
+          <div class="pill-tabs" id="activeTabs"></div>
+          <div class="card" id="activeDetailCard"></div>
+        </div>
+
+        <div class="section-block">
+          <h2>Our Formulating Standard</h2>
+          <div class="grid-3">
+            <div class="card">
+              <div class="visual-frame" aria-hidden="true">
+                <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="185" fill="#f3eee6" />
+                  <circle cx="160" cy="92" r="46" fill="none" stroke="#2f4838" stroke-width="4" />
+                  <line x1="128" y1="60" x2="192" y2="124" stroke="#b8925a" stroke-width="4" />
+                </svg>
+              </div>
+              <h3>Excluded by Default</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Drying alcohols, synthetic dyes, PEGs, parabens, cyclic silicones, and harsh sulfates.
+              </p>
+            </div>
+            <div class="card">
+              <div class="visual-frame" aria-hidden="true">
+                <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="185" fill="#ece8f4" />
+                  <rect x="134" y="42" width="52" height="100" rx="12" fill="#473866" />
+                  <rect x="145" y="26" width="30" height="18" rx="4" fill="#b8925a" />
+                </svg>
+              </div>
+              <h3>Biophotonic Violet Glass</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                Dark violet refill jars shield light-sensitive botanicals naturally while cutting single-use waste.
+              </p>
+            </div>
+            <div class="card">
+              <div class="visual-frame" aria-hidden="true">
+                <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="185" fill="#e9f0eb" />
+                  <path d="M70 110 Q115 55, 160 110 T250 110" fill="none" stroke="#2f4838" stroke-width="4" />
+                  <circle cx="160" cy="110" r="8" fill="#b8925a" />
+                </svg>
+              </div>
+              <h3>Batch Traceability</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                pH-balanced between 4.8 and 5.5 to respect the acid mantle across every release.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: SKIN CONSULTATION QUIZ -->
+      <section id="page-quiz" class="page-view">
+        <div class="eyebrow">Bespoke Routine Builder</div>
+        <h1>Skin Consultation &amp; Esthetician Notes</h1>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          Select your primary goal and skin feel below to generate a tailored AM/PM ritual.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Primary Skin Goal</h3>
+            <button class="quiz-option selected" data-group="goal" data-val="barrier" onclick="selectQuizOption(this)">
+              Barrier Repair &amp; Calm
+            </button>
+            <button class="quiz-option" data-group="goal" data-val="glow" onclick="selectQuizOption(this)">
+              Brightening &amp; Even Tone
+            </button>
+            <button class="quiz-option" data-group="goal" data-val="clarity" onclick="selectQuizOption(this)">
+              Pore Clarity &amp; Balance
+            </button>
+          </div>
+
+          <div class="card">
+            <h3>2. How Skin Feels Midday</h3>
+            <button class="quiz-option selected" data-group="feel" data-val="dry" onclick="selectQuizOption(this)">
+              Tight or Flaky
+            </button>
+            <button class="quiz-option" data-group="feel" data-val="balanced" onclick="selectQuizOption(this)">
+              Comfortable with Slight Shine
+            </button>
+            <button class="quiz-option" data-group="feel" data-val="oily" onclick="selectQuizOption(this)">
+              Shiny in T-Zone
+            </button>
+          </div>
+
+          <div class="card" id="quizResultCard"></div>
+        </div>
+
+        <div class="section-block">
+          <h2>Esthetician Frequently Asked Questions</h2>
+          <div class="card">
+            <div class="faq-item open">
+              <button class="faq-q" onclick="toggleFaq(this)">
+                <span>Can bakuchiol be used alongside gentle exfoliants?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-a">
+                Yes—bakuchiol is generally well tolerated, though starting on alternate evenings makes it easy to observe how your skin responds.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">
+                <span>How should I patch-test a new serum?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-a">
+                Apply a pea-sized amount along the jawline or behind the ear once daily for 3 to 5 days before full-face use.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="toggleFaq(this)">
+                <span>Do refills fit existing Lumière Botanica jars?</span>
+                <span>+</span>
+              </button>
+              <div class="faq-a">
+                Yes, refill pods drop directly into cleaned outer vessels so you keep the jar and replace only the inner pod.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: HERITAGE & FACIAL SPA -->
+      <section id="page-spa" class="page-view">
+        <div class="spa-banner">
+          <div class="eyebrow">Atelier &amp; Treatment Rooms</div>
+          <h1>Heritage, Editorial Notes &amp; Facial Sanctuary</h1>
+          <p style="color: var(--text-muted); margin-top: 0.5rem; max-width: 700px;">
+            Slow skincare rooted in tactile massage, mindful pacing, and quiet restorative spaces.
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h2>Editorial Journal &amp; Sanctuary</h2>
+          <div class="grid-3">
+            <div class="card">
+              <div class="visual-frame" aria-hidden="true">
+                <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="185" fill="#eef2ec" />
+                  <path d="M75 130 C105 70, 155 52, 235 55 C205 110, 155 136, 75 130 Z" fill="#3a5a45" />
+                  <path d="M95 122 L205 70" stroke="#e6c896" stroke-width="2.5" />
+                </svg>
+              </div>
+              <div class="eyebrow">Essay • 04 Min Read</div>
+              <h3>Why Over-Cleansing Disrupts Glow</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0 1rem;">
+                Stripping away every trace of natural lipid often triggers rebound oiliness and redness.
+              </p>
+              <button class="btn-outline" onclick="openArticleModal('Why Over-Cleansing Disrupts Glow', 'Healthy skin relies on a balanced lipid matrix to retain water and deflect everyday irritants. Using a gentle, non-stripping cleanser morning and night preserves softness without leaving the complexion feeling taut.')">
+                Read Essay
+              </button>
+            </div>
+            <div class="card">
+              <div class="visual-frame" aria-hidden="true">
+                <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="185" fill="#f5efe4" />
+                  <circle cx="125" cy="95" r="34" fill="#b8925a" opacity="0.45" />
+                  <circle cx="185" cy="95" r="34" fill="#2f4838" opacity="0.35" />
+                </svg>
+              </div>
+              <div class="eyebrow">Essay • 05 Min Read</div>
+              <h3>Layering Hydration Without Heaviness</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0 1rem;">
+                Pair humectants on damp skin with a breathable emulsion so moisture stays put.
+              </p>
+              <button class="btn-outline" onclick="openArticleModal('Layering Hydration Without Heaviness', 'Applying water-binding ingredients onto slightly damp skin helps draw in moisture, while a light botanical cream or oil helps seal that hydration comfortably through changing weather.')">
+                Read Essay
+              </button>
+            </div>
+            <div class="card">
+              <div class="visual-frame" aria-hidden="true">
+                <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="320" height="185" fill="#e6ece7" />
+                  <circle cx="160" cy="92" r="48" fill="#2f4838" />
+                  <circle cx="160" cy="92" r="22" fill="#e6c896" />
+                </svg>
+              </div>
+              <div class="eyebrow">Sanctuary • 75 Min</div>
+              <h3>Sculpt &amp; Calm Facial Ritual</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0 1rem;">
+                Buccal tension release, lymphatic drainage, and custom botanical masking.
+              </p>
+              <button class="btn-primary" onclick="openArticleModal('Sculpt & Calm Facial Ritual (75 Mins)', 'Our signature facial combines slow lymphatic work, gentle jawline and temple release, and a custom calming mask tailored to your skin that day. Walk-in or email concierge@lumierebotanica.example to request a slot.')">
+                Treatment Details
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="color: #ffffff; margin-bottom: 0.6rem;">LUMIÈRE BOTANICA</div>
+          <p style="color: #c2bcb0; font-size: 0.85rem;">
+            Thoughtful botanical skincare designed for calm, resilient, everyday skin.
+          </p>
+        </div>
+        <div>
+          <strong style="display: block; color: #fff; margin-bottom: 0.6rem;">Pages</strong>
+          <button class="link-btn" onclick="navigateTo('home')">Atelier Home</button>
+          <button class="link-btn" onclick="navigateTo('shop')">Apothecary Shop</button>
+          <button class="link-btn" onclick="navigateTo('lab')">Science Lab</button>
+          <button class="link-btn" onclick="navigateTo('quiz')">Skin Quiz</button>
+          <button class="link-btn" onclick="navigateTo('spa')">Heritage &amp; Spa</button>
+        </div>
+        <div>
+          <strong style="display: block; color: #fff; margin-bottom: 0.6rem;">Client Care</strong>
+          <a href="#top" onclick="navigateTo('quiz'); return false;">Patch Test Guide</a>
+          <a href="#top" onclick="navigateTo('lab'); return false;">Ingredient Glossary</a>
+          <a href="#top" onclick="toggleBag(true); return false;">Shopping Bag</a>
+        </div>
+        <div>
+          <strong style="display: block; color: #fff; margin-bottom: 0.6rem;">Atelier Dispatch</strong>
+          <p style="color: #c2bcb0; font-size: 0.84rem; margin-bottom: 0.6rem;">
+            Seasonal notes &amp; small-batch releases.
+          </p>
+          <div style="display: flex; gap: 0.4rem;">
+            <input
+              type="email"
+              id="newsletterEmail"
+              placeholder="you@example.com"
+              style="padding: 0.45rem 0.65rem; border-radius: 6px; border: none; flex: 1; font-size: 0.84rem;"
+            />
+            <button class="btn-primary" style="background: var(--accent-gold); color: #161916;" onclick="subscribeNewsletter()">
+              Join
+            </button>
+          </div>
+          <div id="newsletterMsg" style="color: #e6c896; font-size: 0.8rem; margin-top: 0.4rem;"></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Lumière Botanica. All rights reserved.</span>
+        <span>Botanical Skincare Atelier</span>
+      </div>
+    </footer>
+  </div>
+
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-soft); padding-bottom: 0.8rem;">
+        <h3 style="margin: 0;">Your Apothecary Bag</h3>
+        <button class="zoom-btn" style="color: var(--text-ink); border-color: var(--border-soft);" onclick="toggleBag(false)">Close</button>
+      </div>
+      <div id="freeShipText" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.8rem;"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="freeShipBar"></div>
+      </div>
+      <div id="bagItemsList" style="margin-top: 0.75rem;"></div>
+    </div>
+    <div style="border-top: 1px solid var(--border-soft); padding-top: 1rem;">
+      <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.8rem;">
+        <span>Subtotal</span>
+        <span id="bagSubtotal">$0.00</span>
+      </div>
+      <button class="btn-primary" style="width: 100%;" onclick="checkoutDemo()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="infoModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box" id="infoModalContent"></div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 'bakuchiol-nectar',
+        name: 'Dew & Bakuchiol Nectar',
+        category: 'Serums',
+        skinTypes: ['Sensitive', 'Dry', 'Combination'],
+        price: 68,
+        bestseller: true,
+        badge: '1.5% Bakuchiol',
+        texture: 'Silky golden nectar oil',
+        tone: '#f5ead6',
+        accent: '#b8925a',
+        summary: 'Smooths fine lines and supports overnight renewal without retinol irritation.'
+      },
+      {
+        id: 'oat-milk-cleanser',
+        name: 'Colloidal Oat Milk Cleanser',
+        category: 'Cleansers',
+        skinTypes: ['Sensitive', 'Dry', 'Blemish-Prone'],
+        price: 38,
+        bestseller: true,
+        badge: 'Barrier Safe',
+        texture: 'Velvety milky emulsion',
+        tone: '#eef2ec',
+        accent: '#2f4838',
+        summary: 'Lifts daily impurities while keeping skin calm and cushioned.'
+      },
+      {
+        id: 'ceramide-cloud-cream',
+        name: 'Ceramide Cloud Cream',
+        category: 'Moisturizers',
+        skinTypes: ['Dry', 'Sensitive', 'Combination'],
+        price: 58,
+        bestseller: true,
+        badge: '3 Ceramides',
+        texture: 'Whipped cushion cream',
+        tone: '#e8efe9',
+        accent: '#3e624b',
+        summary: 'Deeply replenishes dry patches with a weightless matte-satin finish.'
+      },
+      {
+        id: 'centella-dew-serum',
+        name: 'Centella & Niacinamide Dew',
+        category: 'Serums',
+        skinTypes: ['Blemish-Prone', 'Combination', 'Sensitive'],
+        price: 52,
+        bestseller: false,
+        badge: '5% Niacinamide',
+        texture: 'Cooling water-gel serum',
+        tone: '#e6f0eb',
+        accent: '#2b5944',
+        summary: 'Refines look of pores and calms visible redness throughout the day.'
+      },
+      {
+        id: 'thd-c-radiance',
+        name: 'THD Vitamin C Brightening Drops',
+        category: 'Serums',
+        skinTypes: ['Combination', 'Dry'],
+        price: 74,
+        bestseller: false,
+        badge: 'Stable Vitamin C',
+        texture: 'Lightweight botanical oil',
+        tone: '#f9eedc',
+        accent: '#c79647',
+        summary: 'Supports brighter, more even-looking tone with gentle lipid solubility.'
+      },
+      {
+        id: 'green-clay-mask',
+        name: 'French Green Clay & Honey Mask',
+        category: 'Masks & SPF',
+        skinTypes: ['Blemish-Prone', 'Combination'],
+        price: 46,
+        bestseller: false,
+        badge: 'Weekly Reset',
+        texture: 'Soft mineral paste',
+        tone: '#e4ede6',
+        accent: '#395e46',
+        summary: 'Draws out excess sebum in 10 minutes without cracking or drying out.'
+      },
+      {
+        id: 'sheer-mineral-spf',
+        name: 'Sheer Botanical Veil SPF 40',
+        category: 'Masks & SPF',
+        skinTypes: ['Sensitive', 'Dry', 'Combination', 'Blemish-Prone'],
+        price: 44,
+        bestseller: false,
+        badge: 'Broad Spectrum',
+        texture: 'Fluid mineral lotion',
+        tone: '#f4efe6',
+        accent: '#8c7753',
+        summary: 'Everyday sun protection that layers smoothly under makeup.'
+      },
+      {
+        id: 'tremella-jelly-balm',
+        name: 'Tremella Moisture Balm',
+        category: 'Moisturizers',
+        skinTypes: ['Dry', 'Sensitive'],
+        price: 54,
+        bestseller: false,
+        badge: 'Snow Mushroom',
+        texture: 'Bouncy moisture gel-balm',
+        tone: '#ebf0ee',
+        accent: '#2f4838',
+        summary: 'Delivers long-lasting water binding for dehydrated complexions.'
+      }
+    ];
+
+    const ACTIVES = [
+      {
+        key: 'bakuchiol',
+        label: 'Bakuchiol',
+        origin: 'Babchi Seed Extract',
+        role: 'Plant-derived alternative supporting texture smoothness and firmness without harsh peeling.'
+      },
+      {
+        key: 'centella',
+        label: 'Centella Asiatica',
+        origin: 'Madagascar Botanical',
+        role: 'Soothes stressed skin and supports a calm, balanced barrier.'
+      },
+      {
+        key: 'niacinamide',
+        label: 'Niacinamide (B3)',
+        origin: 'Bio-Fermented Vitamin B3',
+        role: 'Helps visibly balance oiliness, refine texture, and strengthen barrier lipids.'
+      },
+      {
+        key: 'tremella',
+        label: 'Tremella Mushroom',
+        origin: 'Snow Fungus Extract',
+        role: 'Binds water to the skin surface for supple, dewy bounce.'
+      }
+    ];
+
+    let bag = [];
+    let globalZoom = 100;
+    let loupeZoom = 1;
+    let selectedActive = ACTIVES[0].key;
+    let quizState = { goal: 'barrier', feel: 'dry' };
+
+    function productArtworkSVG(p) {
+      return `
+        <div class="visual-frame" aria-hidden="true">
+          <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="185" fill="${p.tone}" />
+            <circle cx="160" cy="92" r="56" fill="#ffffff" opacity="0.72" />
+            <rect x="136" y="46" width="48" height="92" rx="10" fill="${p.accent}" />
+            <rect x="147" y="32" width="26" height="16" rx="4" fill="#1d2b22" />
+            <rect x="142" y="72" width="36" height="32" rx="4" fill="#f8f5ef" />
+            <path d="M78 122 C84 86, 110 70, 128 74 C122 102, 104 118, 78 122 Z" fill="${p.accent}" opacity="0.65" />
+            <path d="M242 122 C236 86, 210 70, 192 74 C198 102, 216 118, 242 122 Z" fill="${p.accent}" opacity="0.65" />
+          </svg>
+        </div>
+      `;
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function adjustGlobalZoom(delta) {
+      globalZoom = Math.min(140, Math.max(70, globalZoom + delta));
+      applyGlobalZoom();
+    }
+
+    function resetGlobalZoom() {
+      globalZoom = 100;
+      applyGlobalZoom();
+    }
+
+    function applyGlobalZoom() {
+      document.documentElement.style.setProperty('--zoom-scale', (globalZoom / 100).toFixed(2));
+      document.getElementById('zoomLabel').textContent = globalZoom + '%';
+    }
+
+    function renderHomeBestsellers() {
+      const container = document.getElementById('homeBestsellers');
+      const items = PRODUCTS.filter(p => p.bestseller);
+      container.innerHTML = items.map(p => productCardHTML(p)).join('');
+    }
+
+    function renderProducts(searchTerm = '') {
+      const cat = document.getElementById('categoryFilter').value;
+      const skin = document.getElementById('skinFilter').value;
+      const sort = document.getElementById('sortFilter').value;
+      const q = (searchTerm || document.getElementById('quickSearch').value || '').trim().toLowerCase();
+
+      let list = PRODUCTS.filter(p => {
+        const matchCat = cat === 'all' || p.category === cat;
+        const matchSkin = skin === 'all' || p.skinTypes.includes(skin);
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.badge.toLowerCase().includes(q);
+        return matchCat && matchSkin && matchSearch;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+
+      const grid = document.getElementById('shopProductGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="card"><p>No formulas match that filter yet. Try clearing filters.</p></div>';
+        return;
+      }
+      grid.innerHTML = list.map(p => productCardHTML(p)).join('');
+    }
+
+    function productCardHTML(p) {
+      return `
+        <div class="card">
+          ${productArtworkSVG(p)}
+          <span class="product-tag">${p.badge} • ${p.category}</span>
+          <h3>${p.name}</h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem;">${p.summary}</p>
+          <div class="product-price">$${p.price.toFixed(2)}</div>
+          <div class="card-actions">
+            <button class="btn-primary" onclick="addToBag('${p.id}')">Add to Bag</button>
+            <button class="btn-outline" onclick="openTextureModal('${p.id}')">Texture Zoom</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleQuickSearch(val) {
+      if (val.trim().length > 0) {
+        navigateTo('shop');
+      }
+      renderProducts(val);
+    }
+
+    function openTextureModal(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      loupeZoom = 1;
+      const modal = document.getElementById('infoModal');
+      document.getElementById('infoModalContent').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="product-tag" style="margin:0;">Formula &amp; Texture Loupe</span>
+          <button class="zoom-btn" style="color:var(--text-ink); border-color:var(--border-soft);" onclick="closeModal()">✕</button>
+        </div>
+        <h2 style="margin-top:0.6rem;">${p.name}</h2>
+        <p style="color:var(--text-muted); font-size:0.92rem;">${p.summary}</p>
+
+        <div class="loupe-box">
+          <div class="loupe-sample" id="loupeSample">
+            <div style="font-weight:700; color:var(--accent-moss); font-size:1.05rem;">${p.texture}</div>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">
+              Suited for: ${p.skinTypes.join(', ')}
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+          <div class="zoom-controls">
+            <span style="font-family:system-ui,sans-serif; font-size:0.82rem;">Loupe: <strong id="loupePct">100%</strong></span>
+            <button class="zoom-btn" style="color:var(--text-ink); border-color:var(--border-soft);" onclick="adjustLoupe(-0.25)">-</button>
+            <button class="zoom-btn" style="color:var(--text-ink); border-color:var(--border-soft);" onclick="adjustLoupe(0.25)">+</button>
+          </div>
+          <button class="btn-primary" onclick="addToBag('${p.id}'); closeModal();">Add — $${p.price.toFixed(2)}</button>
+        </div>
+      `;
+      modal.classList.add('open');
+    }
+
+    function adjustLoupe(delta) {
+      loupeZoom = Math.min(2, Math.max(0.8, Number((loupeZoom + delta).toFixed(2))));
+      const sample = document.getElementById('loupeSample');
+      const pct = document.getElementById('loupePct');
+      if (sample) sample.style.transform = `scale(${loupeZoom})`;
+      if (pct) pct.textContent = Math.round(loupeZoom * 100) + '%';
+    }
+
+    function openArticleModal(title, body) {
+      const modal = document.getElementById('infoModal');
+      document.getElementById('infoModalContent').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="eyebrow" style="margin:0;">Lumière Botanica Notes</span>
+          <button class="zoom-btn" style="color:var(--text-ink); border-color:var(--border-soft);" onclick="closeModal()">✕</button>
+        </div>
+        <h2 style="margin-top:0.6rem;">${title}</h2>
+        <p style="margin-top:0.8rem; color:var(--text-muted);">${body}</p>
+      `;
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'infoModal') closeModal();
+    }
+
+    function addToBag(id) {
+      const existing = bag.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ id, qty: 1 });
+      }
+      renderBag();
+      toggleBag(true);
+    }
+
+    function updateQty(id, delta) {
+      const idx = bag.findIndex(item => item.id === id);
+      if (idx === -1) return;
+      bag[idx].qty += delta;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      renderBag();
+    }
+
+    function renderBag() {
+      const totalCount = bag.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('bagCount').textContent = totalCount;
+
+      const listEl = document.getElementById('bagItemsList');
+      if (!bag.length) {
+        listEl.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem;">Your bag is currently empty.</p>';
+      } else {
+        listEl.innerHTML = bag.map(item => {
+          const p = PRODUCTS.find(prod => prod.id === item.id);
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--border-soft);">
+              <div>
+                <div style="font-weight:600; font-size:0.9rem;">${p.name}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">$${(p.price * item.qty).toFixed(2)}</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.35rem;">
+                <button class="zoom-btn" style="color:var(--text-ink); border-color:var(--border-soft);" onclick="updateQty('${p.id}', -1)">-</button>
+                <span style="font-size:0.85rem; min-width:18px; text-align:center;">${item.qty}</span>
+                <button class="zoom-btn" style="color:var(--text-ink); border-color:var(--border-soft);" onclick="updateQty('${p.id}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const subtotal = bag.reduce((sum, item) => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        return sum + p.price * item.qty;
+      }, 0);
+
+      document.getElementById('bagSubtotal').textContent = '$' + subtotal.toFixed(2);
+      const threshold = 90;
+      const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+      document.getElementById('freeShipBar').style.width = pct + '%';
+      document.getElementById('freeShipText').textContent = subtotal >= threshold
+        ? 'Complimentary standard shipping unlocked.'
+        : `Add $${(threshold - subtotal).toFixed(2)} more for complimentary shipping.`;
+    }
+
+    function toggleBag(open) {
+      document.getElementById('bagDrawer').classList.toggle('open', open);
+    }
+
+    function checkoutDemo() {
+      if (!bag.length) {
+        alert('Add a formula to your bag first.');
+        return;
+      }
+      alert('Demo summary recorded. Connect your preferred payment processor when taking live orders.');
+    }
+
+    function renderScienceLab() {
+      const tabs = document.getElementById('activeTabs');
+      tabs.innerHTML = ACTIVES.map(a => `
+        <button class="pill-tab ${a.key === selectedActive ? 'active' : ''}" onclick="selectActive('${a.key}')">
+          ${a.label}
+        </button>
+      `).join('');
+
+      const item = ACTIVES.find(a => a.key === selectedActive);
+      document.getElementById('activeDetailCard').innerHTML = `
+        <div class="eyebrow">${item.origin}</div>
+        <h3>${item.label}</h3>
+        <p style="color:var(--text-muted); font-size:0.95rem;">${item.role}</p>
+      `;
+    }
+
+    function selectActive(key) {
+      selectedActive = key;
+      renderScienceLab();
+    }
+
+    function selectQuizOption(btn) {
+      const group = btn.dataset.group;
+      document.querySelectorAll(`.quiz-option[data-group="${group}"]`).forEach(el => el.classList.remove('selected'));
+      btn.classList.add('selected');
+      quizState[group] = btn.dataset.val;
+      renderQuizRecommendation();
+    }
+
+    function renderQuizRecommendation() {
+      let recId = 'ceramide-cloud-cream';
+      let note = 'Gentle cushion and barrier support for balanced comfort.';
+
+      if (quizState.goal === 'glow') {
+        recId = 'thd-c-radiance';
+        note = 'Brightening support paired with daily hydration and SPF.';
+      } else if (quizState.goal === 'clarity' || quizState.feel === 'oily') {
+        recId = 'centella-dew-serum';
+        note = 'Weightless soothing hydration that keeps skin balanced without heaviness.';
+      }
+
+      const prod = PRODUCTS.find(p => p.id === recId);
+      document.getElementById('quizResultCard').innerHTML = `
+        ${productArtworkSVG(prod)}
+        <div class="eyebrow">3. Suggested Pairing</div>
+        <h3>${prod.name}</h3>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin:0.4rem 0 1rem;">${note}</p>
+        <div class="product-price">$${prod.price.toFixed(2)}</div>
+        <button class="btn-primary" onclick="addToBag('${prod.id}')">Add Recommendation</button>
+      `;
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    function subscribeNewsletter() {
+      const input = document.getElementById('newsletterEmail');
+      const msg = document.getElementById('newsletterMsg');
+      if (!input.value.trim() || !input.value.includes('@')) {
+        msg.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      msg.textContent = 'Subscribed to Lumière Botanica notes.';
+      input.value = '';
+    }
+
+    renderHomeBestsellers();
+    renderProducts();
+    renderScienceLab();
+    renderQuizRecommendation();
+    renderBag();
+  </script>
+</body>
+</html>
